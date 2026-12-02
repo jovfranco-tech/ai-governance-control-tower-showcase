@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Governance Control Tower — Executive Interactive Showcase</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-badge">AGCT</span>
+          <div>
+            <h1>AI Governance Control Tower</h1>
+            <p class="subtitle">
+              Local-First Executive Showcase • EU AI Act (2024/1689) • NIST AI RMF 1.0 • ISO/IEC 42001 Alignment
+            </p>
+          </div>
+        </div>
+        <div class="scope-pills" aria-label="Governance scope indicators">
+          <span class="pill pill-safe">Synthetic Data Only</span>
+          <span class="pill pill-neutral">Human-in-the-Loop Authority</span>
+          <span class="pill pill-neutral">Zero Live Billing</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="notice-banner" role="note">
+      <div class="container">
+        <strong>Governance &amp; Non-Claim Boundary:</strong>
+        Decision-support showcase running locally with deterministic synthetic scenarios. Zero tenant PII, zero external telemetry,
+        and no statutory certification or automated regulatory compliance claim. Final risk acceptances require explicit human authorization.
+      </div>
+    </div>
+
+    <main class="container main-content">
+      <section class="kpi-grid" id="kpi-grid" aria-label="Portfolio governance metrics"></section>
+
+      <nav class="tab-bar" role="tablist" aria-label="Control Tower modules">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="portfolio">
+          1. Portfolio &amp; Risk Matrix
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="intake">
+          2. Use-Case Risk Simulator
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="exceptions">
+          3. Exceptions &amp; Vendor Risk
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="audit">
+          4. Traceable Audit Trail
+        </button>
+      </nav>
+
+      <!-- TAB 1: PORTFOLIO -->
+      <section class="tab-panel active" id="panel-portfolio" role="tabpanel">
+        <div class="card hero-card">
+          <div class="hero-copy">
+            <h2>Enterprise AI Governance Architecture</h2>
+            <p>
+              Unified intake risk tiering, mandatory control mapping, non-waivable EU AI Act Article 5 blocks,
+              time-bound policy exceptions, third-party AI vendor triage, and traceable audit fingerprints.
+            </p>
+          </div>
+          <figure class="hero-figure">
+            <img
+              src="/assets/control-tower-overview.webp"
+              alt="AI Governance Control Tower Executive Dashboard Overview"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>AI System Inventory &amp; Compliance Readiness</h2>
+            <div class="filter-bar">
+              <label class="sr-only" for="tier-filter">Filter by Risk Tier</label>
+              <select id="tier-filter" class="input-control">
+                <option value="ALL">All Risk Tiers</option>
+                <option value="UNACCEPTABLE_PROHIBITED">Unacceptable / Prohibited</option>
+                <option value="HIGH_RISK">High Risk</option>
+                <option value="LIMITED_RISK">Limited Risk</option>
+                <option value="MINIMAL_RISK">Minimal Risk</option>
+              </select>
+              <label class="sr-only" for="search-filter">Search AI systems</label>
+              <input
+                id="search-filter"
+                type="search"
+                class="input-control"
+                placeholder="Filter by ID, name, or unit..."
+                maxlength="80"
+              />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>System ID</th>
+                  <th>AI Use Case</th>
+                  <th>EU AI Act Tier</th>
+                  <th>Risk Score</th>
+                  <th>Control Readiness</th>
+                  <th>Decision Gate</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="portfolio-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" id="detail-card" hidden>
+          <div class="card-header">
+            <h2 id="detail-title">Use-Case Control Inspection</h2>
+            <span id="detail-fingerprint" class="mono-tag"></span>
+          </div>
+          <p id="detail-basis" class="muted"></p>
+          <p id="detail-rationale"></p>
+          <div id="detail-nist" class="nist-grid"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Control ID</th>
+                  <th>Control Title</th>
+                  <th>NIST AI RMF</th>
+                  <th>EU AI Act</th>
+                  <th>ISO/IEC 42001</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="detail-controls-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: USE-CASE INTAKE SIMULATOR -->
+      <section class="tab-panel" id="panel-intake" role="tabpanel" hidden>
+        <div class="two-col">
+          <div class="card">
+            <h2>AI Use-Case Intake &amp; Risk-Tier Simulator</h2>
+            <p class="muted">
+              Evaluate a candidate AI initiative against EU AI Act Article 5 prohibitions, Annex III high-risk domains,
+              and NIST AI RMF 1.0 controls.
+            </p>
+            <form id="intake-form" class="form-stack">
+              <div class="field">
+                <label for="uc-name">AI System Name</label>
+                <input
+                  id="uc-name"
+                  name="name"
+                  type="text"
+                  class="input-control"
+                  value="Automated Claims Adjudication Assistant"
+                  required
+                  maxlength="140"
+                />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="uc-unit">Business Unit</label>
+                  <input id="uc-unit" name="businessUnit" type="text" class="input-control" value="Risk &amp; Operations" maxlength="100" />
+                </div>
+                <div class="field">
+                  <label for="uc-domain">EU AI Act Annex III Domain</label>
+                  <select id="uc-domain" name="annexIIIDomain" class="input-control">
+                    <option value="none">None (General Enterprise)</option>
+                    <option value="employment_hr">Employment &amp; HR Recruitment</option>
+                    <option value="essential_services_credit" selected>Essential Services / Credit Scoring</option>
+                    <option value="healthcare_clinical">Healthcare &amp; Clinical Support</option>
+                    <option value="critical_infrastructure">Critical Infrastructure</option>
+                    <option value="biometrics">Biometric Categorization</option>
+                    <option value="education_vocational">Education &amp; Vocational Access</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-grid-4">
+                <div class="field">
+                  <label for="uc-impact">Impact (1-5)</label>
+                  <input id="uc-impact" name="impactLevel" type="number" min="1" max="5" value="4" class="input-control" />
+                </div>
+                <div class="field">
+                  <label for="uc-autonomy">Autonomy (1-5)</label>
+                  <input id="uc-autonomy" name="autonomyLevel" type="number" min="1" max="5" value="3" class="input-control" />
+                </div>
+                <div class="field">
+                  <label for="uc-data">Data Sensitivity (1-5)</label>
+                  <input id="uc-data" name="dataSensitivity" type="number" min="1" max="5" value="5" class="input-control" />
+                </div>
+                <div class="field">
+                  <label for="uc-reg">Regulatory Exposure (1-5)</label>
+                  <input id="uc-reg" name="regulatoryExposure" type="number" min="1" max="5" value="4" class="input-control" />
+                </div>
+              </div>
+              <div class="field">
+                <label class="checkbox-label">
+                  <input id="uc-gen" name="userFacingGenerative" type="checkbox" checked />
+                  User-facing generative / conversational AI (EU AI Act Art. 50 transparency)
+                </label>
+              </div>
+              <fieldset class="fieldset">
+                <legend>EU AI Act Article 5 Prohibited Practice Check (Non-Waivable Hard Stop)</legend>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="prohibitedFlags" value="social_scoring" />
+                  Social Scoring
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="prohibitedFlags" value="workplace_emotion_inference" />
+                  Workplace / Education Emotion Inference
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="prohibitedFlags" value="real_time_biometric_public_surveillance" />
+                  Real-Time Public Biometric Surveillance
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="prohibitedFlags" value="subliminal_manipulation" />
+                  Subliminal / Exploitative Manipulation
+                </label>
+              </fieldset>
+              <button type="submit" class="btn-primary">Run Deterministic Risk Evaluation</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>Deterministic Evaluation Output</h2>
+            <div id="intake-result" class="result-box">
+              <p class="muted">Submit the intake simulator to compute EU AI Act tier, NIST AI RMF requirements, and HITL authority.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: POLICY EXCEPTIONS & VENDOR RISK -->
+      <section class="tab-panel" id="panel-exceptions" role="tabpanel" hidden>
+        <div class="two-col">
+          <div class="card">
+            <h2>Policy Exception Validator</h2>
+            <p class="muted">
+              Validates time-bound exception requests. EU AI Act Article 5 prohibited use cases are strictly non-waivable.
+            </p>
+            <form id="exception-form" class="form-stack">
+              <div class="field">
+                <label for="exc-uc">Target AI System</label>
+                <select id="exc-uc" name="useCaseId" class="input-control"></select>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="exc-ctrl">Control ID</label>
+                  <input id="exc-ctrl" name="controlId" type="text" class="input-control" value="CTRL-SEC-06" required maxlength="40" />
+                </div>
+                <div class="field">
+                  <label for="exc-days">Requested Window (Days)</label>
+                  <input id="exc-days" name="requestedDays" type="number" min="1" max="365" value="45" class="input-control" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="exc-approver">Named Human Approver</label>
+                <input id="exc-approver" name="approverName" type="text" class="input-control" value="Elena Vasquez (CAIO)" required maxlength="120" />
+              </div>
+              <div class="field">
+                <label for="exc-just">Risk Justification</label>
+                <input
+                  id="exc-just"
+                  name="justification"
+                  type="text"
+                  class="input-control"
+                  value="External adversarial red-team verification scheduled prior to GA release."
+                  required
+                  maxlength="300"
+                />
+              </div>
+              <div class="field">
+                <label for="exc-comp">Compensating Control</label>
+                <input
+                  id="exc-comp"
+                  name="compensatingControl"
+                  type="text"
+                  class="input-control"
+                  value="100% dual human review in read-only sandbox with daily drift logging."
+                  required
+                  maxlength="300"
+                />
+              </div>
+              <button type="submit" class="btn-primary">Validate Exception Policy</button>
+            </form>
+            <div id="exception-result" class="result-box"></div>
+          </div>
+
+          <div class="card">
+            <h2>Third-Party AI Vendor Risk Triage</h2>
+            <p class="muted">Synthetic vendor supply-chain risk assessments across model training rights, attestations, and incident SLAs.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Vendor</th>
+                    <th>Risk Score</th>
+                    <th>Tier</th>
+                    <th>Procurement Gate</th>
+                  </tr>
+                </thead>
+                <tbody id="vendor-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: TRACEABLE AUDIT TRAIL -->
+      <section class="tab-panel" id="panel-audit" role="tabpanel" hidden>
+        <div class="card">
+          <div class="card-header">
+            <h2>Traceable Governance Evidence &amp; Session Audit Log</h2>
+            <button type="button" id="export-audit-btn" class="btn-secondary">Export Audit JSON</button>
+          </div>
+          <p class="muted">
+            Deterministic fingerprints linking each risk assessment and exception check to its control rationale and HITL gate.
+          </p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Event Type</th>
+                  <th>Subject</th>
+                  <th>Outcome</th>
+                  <th>Audit Fingerprint</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <span>AI Governance Control Tower — Executive Showcase (Local-First)</span>
+        <span>© Jovan Franco. Synthetic Data Only • Zero Live Billing • Human-in-the-Loop Governance</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

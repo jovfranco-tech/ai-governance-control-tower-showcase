@@ -1,0 +1,34 @@
+{
+  "name": "ai-governance-control-tower-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first interactive AI Governance Control Tower showcase and deterministic EU AI Act / NIST AI RMF / ISO 42001 compliance & risk-policy validator.",
+  "main": "src/governance-engine.js",
+  "bin": {
+    "agct-validate": "./src/cli.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "validate:policy": "node src/cli.js --demo",
+    "lint": "node scripts/lint.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "build": "node scripts/build.mjs",
+    "audit:security": "node scripts/security-audit.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "ai-governance",
+    "eu-ai-act",
+    "nist-ai-rmf",
+    "iso-42001",
+    "risk-management",
+    "showcase",
+    "local-first"
+  ],
+  "author": "Jovan Franco",
+  "license": "UNLICENSED"
+}
